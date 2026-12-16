@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b20">
+<title>Тайна Аружан ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 15% 15%,#202d5b 0%,transparent 45%),
+ radial-gradient(ellipse at 85% 85%,#30204f 0%,transparent 40%),
+ #080b20;
+ color:#e6edff;
+ font-family:'Montserrat',sans-serif;
+ overflow-x:hidden;
+}
+
+.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{
+ position:absolute;width:3px;height:3px;background:white;
+ border-radius:50%;opacity:.5;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:1;transform:scale(1.5)}}
+
+.container{
+ position:relative;z-index:1;width:min(92%,570px);
+ min-height:100vh;margin:auto;display:flex;
+ align-items:center;justify-content:center;padding:35px 0;
+}
+.screen{width:100%;text-align:center;animation:appear .6s ease}
+.hidden{display:none!important}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.eyebrow{
+ color:#e6d3a0;font-size:10px;letter-spacing:5px;
+ text-transform:uppercase;margin-bottom:22px;
+}
+h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(48px,12vw,76px);font-weight:500;
+ line-height:1.05;margin-bottom:18px;
+ background:linear-gradient(120deg,#fff,#b7ccff,#e6d3a0);
+ -webkit-background-clip:text;color:transparent;
+}
+.subtitle{
+ color:#aab6d9;font-size:13px;line-height:1.9;
+ max-width:390px;margin:0 auto 28px;
+}
+.decor{color:#e6d3a0;font-size:24px;margin-bottom:22px;letter-spacing:10px}
+
+.card{
+ background:rgba(22,28,61,.82);
+ border:1px solid rgba(174,195,255,.2);
+ border-radius:25px;padding:32px 25px;
+ box-shadow:0 20px 80px rgba(0,0,0,.3);
+ backdrop-filter:blur(15px);
+}
+
+button{
+ font-family:'Montserrat',sans-serif;cursor:pointer;
+ transition:.25s;
+}
+.main-btn{
+ border:1px solid rgba(230,211,160,.65);
+ background:linear-gradient(120deg,#d8c38d,#f0e4bf);
+ color:#17203e;padding:15px 35px;border-radius:50px;
+ font-size:11px;font-weight:600;letter-spacing:2px;
+ text-transform:uppercase;
+}
+.main-btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #d8c38d33}
+
+.progress-wrap{margin-bottom:25px}
+.progress-info{
+ display:flex;justify-content:space-between;
+ color:#aab6d9;font-size:10px;letter-spacing:2px;
+ margin-bottom:10px;
+}
+.progress{
+ height:4px;background:#ffffff18;border-radius:10px;overflow:hidden;
+}
+.progress-bar{
+ height:100%;width:0%;background:linear-gradient(90deg,#9dbaff,#e6d3a0);
+ transition:width .4s ease;
+}
+.question{
+ font-family:'Cormorant Garamond',serif;
+ font-size:30px;line-height:1.25;margin:20px 0 25px;
+}
+.answers{display:grid;gap:11px}
+.answer{
+ width:100%;padding:15px 16px;border-radius:13px;
+ background:rgba(255,255,255,.045);
+ border:1px solid rgba(174,195,255,.18);
+ color:#e6edff;font-size:12px;text-align:left;
+}
+.answer:hover{
+ background:rgba(157,186,255,.13);
+ border-color:#9dbaff;transform:translateY(-2px);
+}
+.answer:disabled{cursor:default}
+.answer.correct{background:#254d43;border-color:#80d5ac}
+.answer.wrong{background:#562d42;border-color:#e99ab4}
+.note{font-size:11px;color:#aab6d9;margin-top:20px;line-height:1.7}
+
+.result-symbol{font-size:55px;margin-bottom:20px}
+.result-title{
+ font-family:'Cormorant Garamond',serif;
+ font-size:43px;font-weight:500;margin-bottom:15px;
+}
+.result-text{font-size:13px;line-height:1.9;color:#b8c3df;margin-bottom:25px}
+.final-heart{font-size:45px;margin:15px 0}
+.small{font-size:10px;letter-spacing:3px;color:#e6d3a0;margin-top:25px}
+
+@media(max-width:420px){
+ .card{padding:27px 18px}
+ .question{font-size:27px}
+ .answer{padding:14px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+ <!-- СТАРТОВЫЙ ЭКРАН -->
+ <section class="screen" id="start">
+  <div class="eyebrow">A special little challenge</div>
+  <div class="decor">✧ ♡ ✧</div>
+  <h1>Тайна<br>Аружан</h1>
+  <p class="subtitle">
+   Иногда самые приятные моменты начинаются с маленькой загадки.
+   Впереди тебя ждёт небольшой квест.
+  </p>
+  <button class="main-btn" onclick="startQuiz()">Начать путешествие</button>
+  <div class="small">MADE WITH LOVE ♡</div>
+ </section>
+
+ <!-- ЭКРАН ВОПРОСОВ -->
+ <section class="screen hidden" id="quiz">
+  <div class="eyebrow">The little quiz</div>
+  <div class="card">
+   <div class="progress-wrap">
+    <div class="progress-info">
+     <span id="questionNumber">ВОПРОС 1 / 10</span>
+     <span id="score">0 / 10</span>
+    </div>
+    <div class="progress">
+     <div class="progress-bar" id="progressBar"></div>
+    </div>
+   </div>
+
+   <div class="decor">✧</div>
+   <h2 class="question" id="questionText"></h2>
+   <div class="answers" id="answers"></div>
+   <p class="note" id="hint">Выбери один правильный ответ ♡</p>
+  </div>
+ </section>
+
+ <!-- ОШИБКА -->
+ <section class="screen hidden" id="fail">
+  <div class="card">
+   <div class="result-symbol">🌙</div>
+   <div class="eyebrow">A little pause</div>
+   <h2 class="result-title">Не совсем так...</h2>
+   <p class="result-text">
+    Кажется, одна загадка оказалась хитрее остальных.
+    Не переживай — можно попробовать ещё раз!
+   </p>
+   <button class="main-btn" onclick="startQuiz()">Попробовать снова</button>
+  </div>
+ </section>
+
+ <!-- ФИНАЛ -->
+ <section class="screen hidden" id="success">
+  <div class="card">
+   <div class="result-symbol">✨</div>
+   <div class="eyebrow">Congratulations</div>
+   <h2 class="result-title">Аружан, ты прошла!</h2>
+   <p class="result-text">
+    Все загадки позади, и теперь самое время сказать кое-что приятное.
+    Пусть в твоей жизни будет больше счастливых моментов,
+    искренних улыбок, красивых событий и людей,
+    рядом с которыми ты можешь быть собой.
+    <br><br>
+    Желаю тебе исполнения желаний, больших возможностей
+    и незабываемых впечатлений!
+   </p>
+   <div class="final-heart">♡</div>
+   <div class="eyebrow">You are wonderful</div>
+   <button class="main-btn" onclick="startQuiz()">Пройти ещё раз</button>
+  </div>
+ </section>
+
+</div>
+
+<script>
+// Звёздное небо
+const stars = document.getElementById('stars');
+for(let i=0;i<75;i++){
+ const star=document.createElement('div');
+ star.className='star';
+ star.style.left=Math.random()*100+'%';
+ star.style.top=Math.random()*100+'%';
+ star.style.animationDelay=Math.random()*4+'s';
+ star.style.animationDuration=(2+Math.random()*4)+'s';
+ stars.appendChild(star);
+}
+
+// Вопросы и ответы
+// c: 0 = A, 1 = Б, 2 = В, 3 = Г
+const bank = [
+ {q:"Что лучше всего поднимает настроение?",a:["Любимая музыка","Домашнее задание","Уборка","Ранний подъём"],c:0},
+ {q:"Идеальный вечер — это…",a:["Гулять под дождём","Фильм и вкусняшки","Делать уроки","Спать в 20:00"],c:1},
+ {q:"Что приятнее всего получить без повода?",a:["Цветы","Замечание","Контрольную","Будильник"],c:0},
+ {q:"Какой подарок всегда приятно получить?",a:["Красивый букет","Пустую коробку","Старую тетрадь","Сломанную ручку"],c:0},
+ {q:"Что важнее всего в дружбе?",a:["Доверие","Популярность","Деньги","Количество подписчиков"],c:0},
+ {q:"Какой отдых звучит лучше?",a:["Путешествие","Дополнительные уроки","Генеральная уборка","Контрольная"],c:0},
+ {q:"Что лучше всего описывает хорошее настроение?",a:["Улыбка","Ссора","Стресс","Скука"],c:0},
+ {q:"Что выбрать на выходные?",a:["Прогулку с друзьями","Учёбу весь день","Ранний подъём в воскресенье","Уборку"],c:0},
+ {q:"Что делает человека особенным?",a:["Его характер","Дорогая одежда","Количество лайков","Популярность"],c:0},
+ {q:"Какой комплимент приятнее?",a:["У тебя прекрасная улыбка","Ты много спишь","Ты опоздала","У тебя много заданий"],c:0},
+ {q:"Что подходит к уютному вечеру?",a:["Чай и любимый сериал","Контрольная работа","Шумный будильник","Уборка"],c:0},
+ {q:"Что лучше сохранить на память?",a:["Фотографии и впечатления","Старые чеки","Пустые коробки","Список заданий"],c:0},
+ {q:"Какой цвет чаще ассоциируется с нежностью?",a:["Розовый","Чёрный","Серый","Коричневый"],c:0},
+ {q:"Что важнее в человеке?",a:["Искренность","Богатство","Популярность","Внешние атрибуты"],c:0},
+ {q:"Какой сюрприз запомнится надолго?",a:["Неожиданное путешествие","Обычный будильник","Пустой пакет","Дополнительное задание"],c:0},
+ {q:"Что характеризует настоящую подругу?",a:["Поддерживает в трудную минуту","Вспоминает только при необходимости","Постоянно критикует","Рассказывает секреты"],c:0},
+ {q:"Что приятнее услышать утром?",a:["Хорошего дня!","У тебя контрольная","Ты опоздала","Уроки не сделаны"],c:0},
+ {q:"Что делает день особенным?",a:["Неожиданная радость","Плохие новости","Скука","Споры"],c:0},
+ {q:"Что лучше всего подходит для отпуска?",a:["Море и красивые места","Школьные задания","Бесконечные будильники","Очередь в поликлинике"],c:0},
+ {q:"Кто заслуживает сегодня особенного поздравления?",a:["Аружан","Никто","Учебник","Будильник"],c:0}
+];
+
+let selected=[];
+let current=0;
+let score=0;
+let locked=false;
+
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function startQuiz(){
+ selected=[...bank].sort(()=>Math.random()-.5).slice(0,10);
+ current=0;
+ score=0;
+ locked=false;
+ showScreen('quiz');
+ renderQuestion();
+}
+
+function renderQuestion(){
+ locked=false;
+ const item=selected[current];
+
+ document.getElementById('questionNumber').textContent=
+  `ВОПРОС ${current+1} / 10`;
+ document.getElementById('score').textContent=`${score} / 10`;
+ document.getElementById('progressBar').style.width=
+  `${(current/10)*100}%`;
+ document.getElementById('questionText').textContent=item.q;
+ document.getElementById('hint').textContent='Выбери один правильный ответ ♡';
+
+ const answers=document.getElementById('answers');
+ answers.innerHTML='';
+
+ item.a.forEach((answer,index)=>{
+  const button=document.createElement('button');
+  button.className='answer';
+  button.textContent=String.fromCharCode(1040+index)+'. '+answer;
+  button.onclick=()=>checkAnswer(index,button);
+  answers.appendChild(button);
+ });
+}
+
+function checkAnswer(index,button){
+ if(locked)return;
+ locked=true;
+
+ const item=selected[current];
+ const allButtons=document.querySelectorAll('.answer');
+
+ if(index===item.c){
+  button.classList.add('correct');
+  score++;
+  document.getElementById('score').textContent=`${score} / 10`;
+  document.getElementById('hint').textContent='Правильно! Отличный ответ ✨';
+
+  setTimeout(()=>{
+   current++;
+   if(current>=10){
+    document.getElementById('progressBar').style.width='100%';
+    showScreen('success');
+   }else{
+    renderQuestion();
+   }
+  },750);
+
+ }else{
+  button.classList.add('wrong');
+  allButtons[item.c].classList.add('correct');
+  document.getElementById('hint').textContent='Попробуй ещё раз с самого начала ♡';
+  setTimeout(()=>showScreen('fail'),1000);
+ }
+}
+</script>
+
+</body>
+</html>
